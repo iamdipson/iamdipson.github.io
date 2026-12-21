@@ -1,0 +1,14 @@
+title: Dipson K C
+description: Software Engineer interested in backend development, financial systems, and payment infrastructure.
+theme: minimal-mistakes-jekyll
+plugins: [jekyll-include-cache]
+atom_feed:
+  hide: true
+exclude: [dist, vendor, Gemfile, Gemfile.lock, README.md]
+github_user: diposn
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: portfolio
+url: https://diposn.github.io

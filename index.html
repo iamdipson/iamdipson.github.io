@@ -1,0 +1,31 @@
+---
+title: About Me
+classes: home
+projects:
+  - name: ledger-core
+    tech: Java 21 · Spring Boot · Kafka · PostgreSQL
+    text: I replayed 500 messages to verify that duplicate requests never created extra ledger entries. The service publishes events through a transactional outbox and routes failed messages to a dead-letter topic after retries.
+  - name: ops-console
+    tech: React · TypeScript · Vite · Playwright
+    text: A real-time view of ledger events that rolls back failed updates. I used Playwright to test message replays and dead-letter workflows.
+  - name: ai-guard
+    tech: Java · Spring Boot · JSON Schema · JUnit 5
+    text: The gateway validates model responses and retries invalid output up to twice before returning a typed error. I built 60 regression tests to measure acceptance rates and retry frequency.
+---
+<section>
+<h1>About Me</h1>
+<p>I'm a software engineer interested in backend development, financial systems, and payment infrastructure.</p>
+<p>I've worked in three very different places, and each taught me something different. At iVisa, I worked on improving data accuracy, automating validation processes, and reconciling payments. At the University of Arizona, I developed authentication features and reduced listing response times. Most recently, at MyPeps, I built a healthcare platform that helps patients understand their lab results.</p>
+<p>My personal projects focus on financial transactions, real-time monitoring, and the reliability of AI applications. I enjoy building software that solves practical problems and works consistently at scale.</p>
+<p>I'm looking for back-end work on payments, ledgers, or platform teams. US citizen, no sponsorship required.</p>
+</section>
+<section>
+<h2>Selected Projects</h2>
+{% for project in page.projects %}
+<article>
+<h3><a href="https://github.com/{{ site.github_user }}?tab=repositories&amp;q={{ project.name | slugify }}">{{ project.name }} {% include arrow.html %}</a></h3>
+<p>{{ project.text }}</p>
+<div class="tech">{{ project.tech }}</div>
+</article>
+{% endfor %}
+</section>
