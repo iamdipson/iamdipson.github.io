@@ -4,7 +4,8 @@ classes: home
 projects:
   - name: ledger-core
     tech: Java 21 · Spring Boot · Kafka · PostgreSQL
-    text: I replayed 500 messages to verify that duplicate requests never created extra ledger entries. The service publishes events through a transactional outbox and routes failed messages to a dead-letter topic after retries.
+    url: https://github.com/iamdipson/ledger-core
+    text: A double-entry ledger that tracks transfers between accounts and prevents duplicate transactions. Built with Spring Boot, PostgreSQL, and Kafka to maintain accurate balances and recover from processing failures. Tested with 500 requests to verify transaction integrity.
   - name: ops-console
     tech: React · TypeScript · Vite · Playwright
     text: A real-time view of ledger events that rolls back failed updates. I used Playwright to test message replays and dead-letter workflows.
@@ -23,7 +24,7 @@ projects:
 <h2>Selected Projects</h2>
 {% for project in page.projects %}
 <article>
-<h3><a href="https://github.com/{{ site.github_user }}?tab=repositories&amp;q={{ project.name | slugify }}">{{ project.name }} {% include arrow.html %}</a></h3>
+<h3><a href="{% if project.url %}{{ project.url }}{% else %}https://github.com/{{ site.github_user }}?tab=repositories&amp;q={{ project.name | slugify }}{% endif %}">{{ project.name }} {% include arrow.html %}</a></h3>
 <p>{{ project.text }}</p>
 <div class="tech">{{ project.tech }}</div>
 </article>
